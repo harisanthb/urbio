@@ -1,0 +1,25 @@
+{
+  "name": "URBIO Studio — No-Code 3D Link-in-Bio Builder",
+  "short_name": "URBIO",
+  "description": "Create and preview a 3D glassmorphic link-in-bio site with zero coding and export a ready-to-host folder for ibafilms.com/urbio/<custom_name>.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#06080c",
+  "theme_color": "#06080c",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

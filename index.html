@@ -1,403 +1,474 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harisanth Binu — Engineering Executive · Creative Producer · Marketing</title>
-  <meta name="description" content="Official link-in-bio for Harisanth Binu — Handling 4,500+ vehicle fleet operations at STS Group in Dubai. Crafting films, brand visuals, and marketing at IBA Films." />
-  <meta name="theme-color" content="#06080c" />
-  <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Harisanth Binu" />
-  <meta property="og:description" content="Engineering Executive at STS Group Dubai · Films, Brand Visuals &amp; Marketing at IBA Films." />
-  <meta property="og:image" content="assets/img/avatar.jpg" />
-  <link rel="icon" type="image/jpeg" href="./assets/img/avatar.jpg" />
-  <link rel="stylesheet" href="./assets/css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080c" />
+  <meta name="description" content="URBIO Studio — No-code PWA builder to create, preview, and export your 3D glassmorphic link-in-bio folder for ibafilms.com/urbio/." />
+  <title>URBIO Studio — No-Code 3D Bio Builder</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./studio/studio.css" />
 </head>
-<body>
-  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
-
-  <div class="atmosphere" aria-hidden="true">
-    <div id="photoBackdrop" class="photo-backdrop"></div>
-    <div id="orb1" class="orb orb-1"></div>
-    <div id="orb2" class="orb orb-2"></div>
-    <div id="orb3" class="orb orb-3"></div>
-  </div>
-  <div class="grain-layer" aria-hidden="true"></div>
-
-  <main class="stage">
-    <header class="topbar">
-      <div class="coord-tag">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span>Dubai, UAE</span>
-        <span class="coord-time" id="dubaiTime"></span>
+<body data-mobile-pane="edit">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="./icons/icon-192.png" alt="URBIO Studio icon" />
+      <div class="brand-text">
+        <h1 class="brand-title">
+          URBIO Studio
+          <span class="brand-tag">PWA</span>
+        </h1>
+        <p class="brand-url">ibafilms.com/urbio/<strong id="topSlugBadge">my-bio</strong>/</p>
       </div>
-      <div class="topbar-actions">
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle glass theme" title="Switch glass theme">
-          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-        </button>
-        <button id="shareBtn" class="icon-btn" type="button" aria-label="Share bio link" title="Share link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-        </button>
-      </div>
-    </header>
+    </div>
 
-    <div class="stage-grid">
-      <aside class="rail-left">
-        <section class="hero-perspective" aria-label="Profile overview">
-          <div id="heroCard" class="hero-card">
-            <div class="hero-sheen" aria-hidden="true"></div>
-            <div class="hero-inner">
-              <div class="avatar-stage">
-                <div class="avatar-halo" aria-hidden="true"></div>
-                <div class="avatar-ring">
-                  <img class="avatar-img" src="./assets/img/avatar.jpg" alt="Harisanth Binu portrait" />
+    <div class="topbar-actions">
+      <a class="btn btn-ghost" href="./harisanth/" target="_blank" rel="noopener">
+        Example<span class="btn-text-hide">: /harisanth/</span>
+      </a>
+      <button id="btnLoadExample" type="button" class="btn btn-ghost">Load Example</button>
+      <button id="btnResetBlank" type="button" class="btn btn-ghost">Blank</button>
+      <button id="btnInstallPwa" type="button" class="btn btn-outline hidden">Install App</button>
+      <button id="btnOpenReviewTop" type="button" class="btn btn-gold">Review &amp; Export</button>
+    </div>
+  </header>
+
+  <nav class="mobile-switcher" aria-label="Workspace view">
+    <button type="button" class="mobile-tab is-active" data-pane="edit">Edit Details</button>
+    <button type="button" class="mobile-tab" data-pane="preview">Live Preview</button>
+    <button type="button" class="mobile-tab" data-pane="export">Review &amp; Export</button>
+  </nav>
+
+  <main class="workbench">
+    <section class="editor-pane" id="editorPane" aria-label="Bio Editor">
+      <div class="step-nav" role="tablist" aria-label="Builder steps">
+        <button type="button" class="step-pill is-active" data-step="identity">1. Identity</button>
+        <button type="button" class="step-pill" data-step="backdrop">2. Backdrop</button>
+        <button type="button" class="step-pill" data-step="links">3. Links</button>
+        <button type="button" class="step-pill" data-step="craft">4. Stats &amp; Craft</button>
+        <button type="button" class="step-pill" data-step="videos">5. Brand Videos</button>
+        <button type="button" class="step-pill" data-step="contact">6. Milestones &amp; Contact</button>
+        <button type="button" class="step-pill" data-step="export">7. Review &amp; Export</button>
+      </div>
+
+      <!-- STEP 1: IDENTITY -->
+      <div class="step-panel is-active" data-step-panel="identity">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Identity &amp; Custom URL</h2>
+              <p class="panel-desc">Choose your folder name on <span class="mono">ibafilms.com/urbio/</span> and enter your headline profile.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="fSlug">Custom Folder Name (Slug)</label>
+              <div class="slug-box">
+                <span class="slug-prefix">ibafilms.com/urbio/</span>
+                <input id="fSlug" type="text" placeholder="alex-studio" autocomplete="off" />
+              </div>
+              <p class="hint">Target URL: <span id="slugUrlPreview" class="mono">https://ibafilms.com/urbio/my-bio/</span></p>
+            </div>
+
+            <div class="field-grid field-grid-2">
+              <div class="field">
+                <label for="fName">Display Name</label>
+                <input id="fName" type="text" placeholder="Your Full Name" />
+              </div>
+              <div class="field">
+                <label for="fLocation">City / Location</label>
+                <input id="fLocation" type="text" placeholder="Dubai, UAE" />
+              </div>
+            </div>
+
+            <div class="field-grid field-grid-2">
+              <div class="field">
+                <label for="fRoles">Roles / Headline</label>
+                <input id="fRoles" type="text" placeholder="Director · Designer · Strategist" />
+              </div>
+              <div class="field">
+                <label for="fTimezone">Live Clock Timezone</label>
+                <select id="fTimezone">
+                  <option value="Asia/Dubai">Asia/Dubai (GST)</option>
+                  <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+                  <option value="Europe/London">Europe/London (UK)</option>
+                  <option value="America/New_York">America/New York (EST/EDT)</option>
+                  <option value="America/Los_Angeles">America/Los Angeles (PST/PDT)</option>
+                  <option value="Asia/Singapore">Asia/Singapore (SGT)</option>
+                  <option value="UTC">UTC</option>
+                  <option value="local">Visitor Local Time</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fBioLines">Short Bio Lines (one line per bullet/statement)</label>
+              <textarea id="fBioLines" rows="3" placeholder="Handling creative direction & digital campaigns.&#10;Crafting films, brand visuals, and motion systems."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Profile Photo</h2>
+              <p class="panel-desc">Upload any photo — it is automatically cropped &amp; optimized to JPEG inside your browser and embedded in your vCard.</p>
+            </div>
+          </div>
+          <div class="media-card">
+            <img id="avatarThumb" class="avatar-thumb" alt="Profile avatar preview" />
+            <div class="media-actions">
+              <div class="btn-row">
+                <label class="file-label">
+                  Upload Photo
+                  <input id="fAvatarInput" type="file" accept="image/*" />
+                </label>
+                <button id="btnAvatarReset" type="button" class="btn btn-sm">Generate Monogram</button>
+              </div>
+              <p class="hint">Recommended: square portrait or studio headshot. Stored offline in your browser draft.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <span></span>
+          <button type="button" class="btn btn-gold" data-goto-step="backdrop">Next: Backdrop &amp; Look &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: BACKDROP & LOOK -->
+      <div class="step-panel" data-step-panel="backdrop">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Blurred Background &amp; Glass Theme</h2>
+              <p class="panel-desc">Upload a custom photo backdrop or pick a cosmic gradient preset, then dial in blur &amp; transparency.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="media-card">
+              <img id="backdropThumb" class="backdrop-thumb" alt="Background image preview" />
+              <div class="media-actions">
+                <div class="btn-row">
+                  <label class="file-label">
+                    Upload Backdrop
+                    <input id="fBackdropInput" type="file" accept="image/*" />
+                  </label>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-sm preset-btn" data-preset="obsidian">Obsidian</button>
+                  <button type="button" class="btn btn-sm preset-btn" data-preset="amber">Warm Gold</button>
+                  <button type="button" class="btn btn-sm preset-btn" data-preset="emerald">Emerald Mist</button>
+                  <button type="button" class="btn btn-sm preset-btn" data-preset="midnight">Nordic Ice</button>
                 </div>
               </div>
+            </div>
 
-              <h1 class="hero-name">Harisanth Binu</h1>
-              <p class="hero-roles">Engineering Executive · Creative Producer · Marketing</p>
-
-              <div class="hero-bio-stack">
-                <p class="hero-bio-line">Handling 4,500+ vehicle fleet operations at STS Group in Dubai.</p>
-                <p class="hero-bio-line">Crafting films, brand visuals, and marketing at IBA Films.</p>
+            <div class="field">
+              <div class="field-row">
+                <label for="fBgBlur">Backdrop Blur</label>
+                <span id="vBgBlur" class="mono hint">18px</span>
               </div>
+              <input id="fBgBlur" type="range" min="0" max="48" step="1" />
+            </div>
 
-              <div class="stats-strip" role="group" aria-label="Interactive highlights">
-                <button type="button" class="stat-btn is-selected" data-stat="fleet">
-                  <div class="stat-value" data-count="4500" data-suffix="+">4,500+</div>
-                  <div class="stat-label">Fleet Handled</div>
-                </button>
-                <button type="button" class="stat-btn" data-stat="team">
-                  <div class="stat-value" data-count="24" data-suffix="+">24+</div>
-                  <div class="stat-label">Mechanics Team</div>
-                </button>
-                <button type="button" class="stat-btn" data-stat="media">
-                  <div class="stat-value" data-count="7" data-suffix="+ Yrs">7+ Yrs</div>
-                  <div class="stat-label">IBA Films</div>
-                </button>
+            <div class="field">
+              <div class="field-row">
+                <label for="fBgOpacity">Backdrop Transparency</label>
+                <span id="vBgOpacity" class="mono hint">0.48</span>
               </div>
+              <input id="fBgOpacity" type="range" min="0.08" max="0.85" step="0.01" />
+            </div>
 
-              <div id="statDetail" class="stat-detail">
-                Overseeing fleet maintenance, vehicle delivery, service advising, parts procurement &amp; accident claims at STS Group, Dubai.
+            <div class="field-grid field-grid-2">
+              <div class="field">
+                <label for="fDefaultTheme">Default Theme Mode</label>
+                <select id="fDefaultTheme">
+                  <option value="dark">Obsidian Dark (Default)</option>
+                  <option value="light">Frosted Light</option>
+                </select>
+              </div>
+              <div class="field">
+                <span class="field-label">Accent Palette</span>
+                <div class="swatch-grid" id="accentPicker">
+                  <button type="button" class="swatch-btn" data-accent="gold">
+                    <span class="swatch-dot" style="background:#d6b26e"></span>Gold
+                  </button>
+                  <button type="button" class="swatch-btn" data-accent="cyan">
+                    <span class="swatch-dot" style="background:#64c8e8"></span>Cyan
+                  </button>
+                  <button type="button" class="swatch-btn" data-accent="emerald">
+                    <span class="swatch-dot" style="background:#56d39a"></span>Emerald
+                  </button>
+                  <button type="button" class="swatch-btn" data-accent="copper">
+                    <span class="swatch-dot" style="background:#e08c5f"></span>Copper
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </section>
-
-        <section class="dock scroll-reveal" aria-label="Quick contact actions">
-          <button id="contactBtn" class="dock-btn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <span>Direct Contact</span>
-          </button>
-
-          <button id="emailCopyBtn" class="dock-btn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span>Copy Email</span>
-          </button>
-
-          <button id="vcardBtn" class="dock-btn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
-            <span>Save Contact</span>
-          </button>
-        </section>
-      </aside>
-
-      <div class="rail-right">
-        <div class="filter-bar scroll-reveal" role="group" aria-label="Filter links">
-          <button type="button" class="filter-chip is-active" data-filter="all">All Links</button>
-          <button type="button" class="filter-chip" data-filter="social">Social</button>
-          <button type="button" class="filter-chip" data-filter="creative">Film &amp; Brand</button>
-          <button type="button" class="filter-chip" data-filter="work">Engineering &amp; Web</button>
         </div>
 
-        <section class="links-stack links-grid" aria-label="Official links">
-          <a href="https://ibafilms.com/harisanthportfolio" target="_blank" rel="noopener noreferrer" class="tilt-card scroll-reveal" data-tilt data-category="creative work">
-            <span class="icon-chip" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3V9z"/></svg>
-            </span>
-            <div class="card-body">
-              <div class="card-title">Portfolio &amp; Film Reel</div>
-              <div class="card-sub">Cinematography, Editing &amp; Case Studies</div>
-            </div>
-            <span class="card-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
-
-          <a href="https://instagram.com/harisanthbinu" target="_blank" rel="noopener noreferrer" class="tilt-card scroll-reveal" data-tilt data-category="social creative">
-            <span class="icon-chip" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </span>
-            <div class="card-body">
-              <div class="card-title">Instagram · @harisanthbinu</div>
-              <div class="card-sub">Visual Stories, Reels &amp; Life in Dubai</div>
-            </div>
-            <span class="card-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
-
-          <a href="https://www.linkedin.com/in/harisanthbinu/" target="_blank" rel="noopener noreferrer" class="tilt-card scroll-reveal" data-tilt data-category="social work">
-            <span class="icon-chip" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </span>
-            <div class="card-body">
-              <div class="card-title">LinkedIn</div>
-              <div class="card-sub">Engineering Executive · STS Group Dubai</div>
-            </div>
-            <span class="card-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
-
-          <a href="https://ibafilms.com" target="_blank" rel="noopener noreferrer" class="tilt-card scroll-reveal" data-tilt data-category="creative">
-            <span class="icon-chip" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </span>
-            <div class="card-body">
-              <div class="card-title">IBA FILMS</div>
-              <div class="card-sub">Films, Brand Visuals &amp; Marketing · ibafilms.com</div>
-            </div>
-            <span class="card-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
-
-          <a href="https://ibafilms.com/zelect" target="_blank" rel="noopener noreferrer" class="tilt-card scroll-reveal" data-tilt data-category="work">
-            <span class="icon-chip" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-            </span>
-            <div class="card-body">
-              <div class="card-title">ZELECT</div>
-              <div class="card-sub">Media Organization Web App · Google Drive API</div>
-            </div>
-            <span class="card-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
-
-          <a href="https://wa.me/971582452052" target="_blank" rel="noopener noreferrer" class="tilt-card scroll-reveal" data-tilt data-category="social">
-            <span class="icon-chip" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            </span>
-            <div class="card-body">
-              <div class="card-title">WhatsApp · Dubai</div>
-              <div class="card-sub">+971 58 245 2052 · Direct Message</div>
-            </div>
-            <span class="card-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
-        </section>
-
-        <div class="section-head section-craft-head scroll-reveal">
-          <span class="section-label">Interactive Craft Explorer</span>
-          <span class="section-hint" id="craftHint">Tap to inspect</span>
+        <div class="step-footer">
+          <button type="button" class="btn" data-goto-step="identity">&larr; Identity</button>
+          <button type="button" class="btn btn-gold" data-goto-step="links">Next: Links &rarr;</button>
         </div>
-
-        <section class="craft-card scroll-reveal" aria-label="Interactive discipline explorer">
-          <div class="craft-tabs" role="tablist">
-            <button type="button" class="craft-tab is-active" data-craft="fleet" role="tab" aria-selected="true">Fleet &amp; EPC</button>
-            <button type="button" class="craft-tab" data-craft="film" role="tab" aria-selected="false">Film &amp; Marketing</button>
-            <button type="button" class="craft-tab" data-craft="web" role="tab" aria-selected="false">Web &amp; Tech</button>
-          </div>
-
-          <div class="craft-panel is-active" data-craft-panel="fleet">
-            <p class="craft-summary">B.Tech Mechanical Engineer handling large-scale fleet maintenance, workshop operations, procurement, and monthly executive reporting in Dubai.</p>
-            <div class="meter-list">
-              <div class="meter-row">
-                <div class="meter-meta"><span>Fleet &amp; Workshop Operations</span><span>96%</span></div>
-                <div class="meter-track"><div class="meter-fill" data-width="96%"></div></div>
-              </div>
-              <div class="meter-row">
-                <div class="meter-meta"><span>Vehicle Systems &amp; Diagnostics</span><span>92%</span></div>
-                <div class="meter-track"><div class="meter-fill" data-width="92%"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="craft-panel" data-craft-panel="film">
-            <p class="craft-summary">7+ years at IBA Films crafting cinematic narratives, brand visuals, social campaigns, client strategy, and mentoring junior editors.</p>
-            <div class="meter-list">
-              <div class="meter-row">
-                <div class="meter-meta"><span>Adobe Creative Suite &amp; Color</span><span>95%</span></div>
-                <div class="meter-track"><div class="meter-fill" data-width="95%"></div></div>
-              </div>
-              <div class="meter-row">
-                <div class="meter-meta"><span>Strategic Marketing &amp; Client Growth</span><span>92%</span></div>
-                <div class="meter-track"><div class="meter-fill" data-width="92%"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="craft-panel" data-craft-panel="web">
-            <p class="craft-summary">Designed and built ibafilms.com and custom workflow tools integrating Google Drive APIs to eliminate bottlenecks in post-production.</p>
-            <div class="meter-list">
-              <div class="meter-row">
-                <div class="meter-meta"><span>Web Development &amp; UI Systems</span><span>90%</span></div>
-                <div class="meter-track"><div class="meter-fill" data-width="90%"></div></div>
-              </div>
-              <div class="meter-row">
-                <div class="meter-meta"><span>Workflow Automation &amp; APIs</span><span>88%</span></div>
-                <div class="meter-track"><div class="meter-fill" data-width="88%"></div></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div class="section-head section-reel-head scroll-reveal">
-          <span class="section-label">Brand Content</span>
-          <span class="section-hint" id="reelHint">Hover to preview · Tap for sound</span>
-        </div>
-
-        <section class="reel-grid" aria-label="Brand Content video reel">
-          <button type="button" class="reel-card scroll-reveal" data-video="cPk-bwJLiRE" data-title="Pre-Wedding Diaries · IBA Films">
-            <div class="reel-thumb">
-              <img src="https://img.youtube.com/vi/cPk-bwJLiRE/hqdefault.jpg" alt="Pre-Wedding Diaries" loading="lazy" onerror="this.style.display='none'" />
-              <span class="reel-live-badge" aria-hidden="true">Preview · Click for sound</span>
-              <span class="reel-play" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-              </span>
-            </div>
-            <div class="reel-title">Pre-Wedding Diaries</div>
-            <div class="reel-tag">IBA Films · Cinematography</div>
-          </button>
-
-          <button type="button" class="reel-card scroll-reveal" data-video="u1qZCzQsKUw" data-title="Engagement · Rahul &amp; Sneha">
-            <div class="reel-thumb">
-              <img src="https://img.youtube.com/vi/u1qZCzQsKUw/hqdefault.jpg" alt="Engagement Rahul and Sneha" loading="lazy" onerror="this.style.display='none'" />
-              <span class="reel-live-badge" aria-hidden="true">Preview · Click for sound</span>
-              <span class="reel-play" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-              </span>
-            </div>
-            <div class="reel-title">Engagement · Rahul &amp; Sneha</div>
-            <div class="reel-tag">IBA Films · Event Film</div>
-          </button>
-
-          <button type="button" class="reel-card scroll-reveal" data-video="OEj85oxwHB0" data-title="HALDI · IBA Films">
-            <div class="reel-thumb">
-              <img src="https://img.youtube.com/vi/OEj85oxwHB0/hqdefault.jpg" alt="HALDI IBA Films" loading="lazy" onerror="this.style.display='none'" />
-              <span class="reel-live-badge" aria-hidden="true">Preview · Click for sound</span>
-              <span class="reel-play" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-              </span>
-            </div>
-            <div class="reel-title">HALDI · Brand Visuals</div>
-            <div class="reel-tag">IBA Films · Color &amp; Rhythm</div>
-          </button>
-
-          <button type="button" class="reel-card scroll-reveal" data-video="u4SClaEtaa0" data-title="A True Love Story Never Ends">
-            <div class="reel-thumb">
-              <img src="https://img.youtube.com/vi/u4SClaEtaa0/hqdefault.jpg" alt="A True Love Story Never Ends" loading="lazy" onerror="this.style.display='none'" />
-              <span class="reel-live-badge" aria-hidden="true">Preview · Click for sound</span>
-              <span class="reel-play" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-              </span>
-            </div>
-            <div class="reel-title">A True Love Story</div>
-            <div class="reel-tag">IBA Films · Storytelling</div>
-          </button>
-        </section>
-
-        <div class="section-head section-milestones-head scroll-reveal">
-          <span class="section-label">Key Milestones</span>
-        </div>
-
-        <section class="milestones-grid" aria-label="Career milestones">
-          <div class="exp-card scroll-reveal">
-            <div class="exp-head">
-              <span class="exp-role">STS Group · Engineering Executive</span>
-              <span class="exp-date">2026 – Present · Dubai</span>
-            </div>
-            <p class="exp-desc">Handling maintenance &amp; delivery of 4,500+ vehicles, workshop operations for 24+ mechanics, procurement, claims, and performance reporting.</p>
-          </div>
-
-          <div class="exp-card scroll-reveal">
-            <div class="exp-head">
-              <span class="exp-role">IBA FILMS · Marketing &amp; Production</span>
-              <span class="exp-date">2019 – Present</span>
-            </div>
-            <p class="exp-desc">Crafting films, brand visuals, and marketing campaigns while managing client relations and digital web platforms.</p>
-          </div>
-
-          <div class="exp-card scroll-reveal">
-            <div class="exp-head">
-              <span class="exp-role">B.Tech Mechanical Engineering</span>
-              <span class="exp-date">2018 – 2022</span>
-            </div>
-            <p class="exp-desc">Vinayaka Mission's Research Foundation · Prior automotive engineering at Tata Automobile &amp; Derik Tata · English, Malayalam, Hindi, Tamil.</p>
-          </div>
-        </section>
       </div>
-    </div>
 
-    <footer class="footer-note scroll-reveal">Harisanth Binu · Dubai, UAE</footer>
+      <!-- STEP 3: LINKS -->
+      <div class="step-panel" data-step-panel="links">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Interactive Link Hub</h2>
+              <p class="panel-desc">Add social links, studio reels, websites, or direct booking links. Filter tabs update automatically.</p>
+            </div>
+            <button id="btnAddLink" type="button" class="btn btn-gold btn-sm">+ Add Link</button>
+          </div>
+          <div id="linksList" class="repeat-list"></div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn" data-goto-step="backdrop">&larr; Backdrop</button>
+          <button type="button" class="btn btn-gold" data-goto-step="craft">Next: Stats &amp; Craft &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: STATS & CRAFT -->
+      <div class="step-panel" data-step-panel="craft">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Headline Stats</h2>
+              <p class="panel-desc">Quick metrics shown below your hero card (e.g. projects shipped, years experience, awards).</p>
+            </div>
+            <button id="btnAddStat" type="button" class="btn btn-sm">+ Add Stat</button>
+          </div>
+          <div id="statsList" class="repeat-list"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Craft Explorer</h2>
+              <p class="panel-desc">Interactive category tabs with skill bars shown in the main showcase column.</p>
+            </div>
+            <label class="toggle-wrap">
+              <input id="fShowCraft" type="checkbox" />
+              Show section
+            </label>
+          </div>
+
+          <div class="field" style="margin-bottom: 12px;">
+            <label for="fCraftHeading">Section Title</label>
+            <input id="fCraftHeading" type="text" placeholder="What I Craft" />
+          </div>
+
+          <div class="btn-row" style="margin-bottom: 10px;">
+            <button id="btnAddCraft" type="button" class="btn btn-sm">+ Add Craft Tab</button>
+          </div>
+          <div id="craftsList" class="repeat-list"></div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn" data-goto-step="links">&larr; Links</button>
+          <button type="button" class="btn btn-gold" data-goto-step="videos">Next: Brand Videos &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: BRAND VIDEOS -->
+      <div class="step-panel" data-step-panel="videos">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Brand Content Videos</h2>
+              <p class="panel-desc">Paste any YouTube watch URL, <span class="mono">youtu.be</span> link, Shorts URL, or 11-character video ID. Hover plays silently; click opens fullscreen.</p>
+            </div>
+            <label class="toggle-wrap">
+              <input id="fShowVideos" type="checkbox" />
+              Show section
+            </label>
+          </div>
+
+          <div class="field-row" style="margin-bottom: 12px;">
+            <div class="field" style="flex:1;">
+              <label for="fVideoHeading">Video Section Title</label>
+              <input id="fVideoHeading" type="text" placeholder="Brand Content" />
+            </div>
+            <button id="btnAddVideo" type="button" class="btn btn-gold btn-sm" style="margin-top: 20px;">+ Add Video</button>
+          </div>
+
+          <div id="videosList" class="repeat-list"></div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn" data-goto-step="craft">&larr; Stats &amp; Craft</button>
+          <button type="button" class="btn btn-gold" data-goto-step="contact">Next: Milestones &amp; Contact &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 6: MILESTONES & CONTACT -->
+      <div class="step-panel" data-step-panel="contact">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Career Milestones</h2>
+              <p class="panel-desc">Timeline of roles, studios, or highlights.</p>
+            </div>
+            <label class="toggle-wrap">
+              <input id="fShowMilestones" type="checkbox" />
+              Show section
+            </label>
+          </div>
+
+          <div class="field-row" style="margin-bottom: 12px;">
+            <div class="field" style="flex:1;">
+              <label for="fMilestonesHeading">Milestones Title</label>
+              <input id="fMilestonesHeading" type="text" placeholder="Career & Milestones" />
+            </div>
+            <button id="btnAddMilestone" type="button" class="btn btn-sm" style="margin-top: 20px;">+ Add Milestone</button>
+          </div>
+
+          <div id="milestonesList" class="repeat-list"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Contact &amp; Save Contact (vCard)</h2>
+              <p class="panel-desc">Powers the Connect modal and downloads a ready-to-import <span class="mono">.vcf</span> file with your photo.</p>
+            </div>
+          </div>
+
+          <div class="field-grid field-grid-2">
+            <div class="field">
+              <label for="fPhone1Label">Primary Phone Label</label>
+              <input id="fPhone1Label" type="text" placeholder="UAE / Direct" />
+            </div>
+            <div class="field">
+              <label for="fPhone1">Primary Phone Number</label>
+              <input id="fPhone1" type="tel" placeholder="+971 50 000 0000" />
+            </div>
+            <div class="field">
+              <label for="fPhone2Label">Secondary Phone Label</label>
+              <input id="fPhone2Label" type="text" placeholder="Studio / WhatsApp" />
+            </div>
+            <div class="field">
+              <label for="fPhone2">Secondary Phone Number</label>
+              <input id="fPhone2" type="tel" placeholder="+91 90000 00000" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px;">
+            <label for="fEmail">Email Address</label>
+            <input id="fEmail" type="email" placeholder="hello@yourdomain.com" />
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn" data-goto-step="videos">&larr; Brand Videos</button>
+          <button type="button" class="btn btn-gold" data-goto-step="export">Review &amp; Export &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 7: REVIEW & EXPORT -->
+      <div class="step-panel" data-step-panel="export">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Review &amp; Export Your Folder</h2>
+              <p class="panel-desc">Verify your profile summary below, then download your ready-to-host package for <span class="mono" id="exportUrlBadge">ibafilms.com/urbio/my-bio/</span>.</p>
+            </div>
+          </div>
+
+          <div id="reviewChecklist" class="checklist"></div>
+
+          <div class="export-actions">
+            <button id="btnDownloadZip" type="button" class="btn btn-gold">Download Folder ZIP</button>
+            <button id="btnDownloadHtml" type="button" class="btn">Download Single index.html</button>
+            <button id="btnExportJson" type="button" class="btn">Save Draft (.urbio.json)</button>
+            <label class="btn" style="justify-content:center;">
+              Load Draft (.json)
+              <input id="fImportJson" type="file" accept=".json,application/json" style="display:none" />
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Host on <span class="mono">ibafilms.com/urbio/</span></h2>
+              <p class="panel-desc">Zero coding needed — upload the extracted folder anywhere under <span class="mono">/urbio/</span>.</p>
+            </div>
+          </div>
+          <ol class="guide-steps">
+            <li>Click <strong>Download Folder ZIP</strong> to get <code id="guideZipName">my-bio.zip</code>.</li>
+            <li>Unzip it — inside you will find <code>index.html</code>, <code>.htaccess</code>, <code>assets/css/</code>, <code>assets/js/</code>, <code>assets/img/</code>, and your <code>.vcf</code> contact file.</li>
+            <li>Upload that folder to <code>public_html/urbio/<span id="guideFolderName">my-bio</span>/</code> via cPanel File Manager, FTP, or GitHub.</li>
+            <li>Your page goes live immediately at <code>https://ibafilms.com/urbio/<span id="guideLiveSlug">my-bio</span>/</code>.</li>
+          </ol>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn" data-goto-step="contact">&larr; Back to Contact</button>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="preview-pane" id="previewPane" aria-label="Live Bio Preview">
+      <div class="preview-toolbar">
+        <div class="segmented" role="group" aria-label="Preview viewport">
+          <button id="btnViewMobile" type="button" class="seg-btn is-active">Mobile</button>
+          <button id="btnViewDesktop" type="button" class="seg-btn">Desktop</button>
+        </div>
+
+        <div class="btn-row">
+          <span class="hint mono" id="previewStatus">Live Synced</span>
+          <button id="btnRefreshPreview" type="button" class="btn btn-sm">Refresh</button>
+          <button id="btnOpenNewTab" type="button" class="btn btn-sm">Open Full Tab</button>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="previewStage" data-viewport="mobile">
+        <div class="device-shell" id="deviceShell">
+          <iframe id="previewFrame" title="Live URBIO Bio Preview" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+      </div>
+    </aside>
   </main>
 
-  <div id="contactModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
-    <div class="modal-glass">
-      <div class="modal-head">
-        <h2 id="contactModalTitle" class="modal-title">Direct Contact</h2>
-        <button class="icon-btn" type="button" data-close-modal aria-label="Close modal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+  <!-- Quick Review Modal -->
+  <div id="reviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="modal-card">
+      <div class="panel-head">
+        <div>
+          <h2 id="reviewModalTitle" class="panel-title">Ready to Export Your URBIO Page</h2>
+          <p class="panel-desc">Target path: <span id="modalTargetUrl" class="mono">https://ibafilms.com/urbio/my-bio/</span></p>
+        </div>
+        <button id="btnCloseReviewModal" type="button" class="btn btn-sm">Close</button>
       </div>
 
-      <div class="contact-row">
-        <div>
-          <div class="contact-meta-label">Dubai / UAE</div>
-          <div class="contact-meta-val">+971 58 245 2052</div>
-        </div>
-        <div class="mini-action-group">
-          <a class="mini-pill" href="tel:+971582452052">Call</a>
-          <a class="mini-pill" href="https://wa.me/971582452052" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        </div>
-      </div>
+      <div id="modalChecklist" class="checklist"></div>
 
-      <div class="contact-row">
-        <div>
-          <div class="contact-meta-label">India</div>
-          <div class="contact-meta-val">+91 70255 08065</div>
-        </div>
-        <div class="mini-action-group">
-          <a class="mini-pill" href="tel:+917025508065">Call</a>
-          <a class="mini-pill" href="https://wa.me/917025508065" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        </div>
+      <div class="export-actions" style="margin-top: 14px;">
+        <button id="btnModalDownloadZip" type="button" class="btn btn-gold">Download Folder ZIP</button>
+        <button id="btnModalDownloadHtml" type="button" class="btn">Download Single index.html</button>
       </div>
-
-      <div class="contact-row" style="margin-bottom: 0;">
-        <div>
-          <div class="contact-meta-label">Personal Email</div>
-          <div class="contact-meta-val">harisanthofficial@gmail.com</div>
-        </div>
-        <div class="mini-action-group">
-          <a class="mini-pill" href="mailto:harisanthofficial@gmail.com">Mail</a>
-          <button class="mini-pill" type="button" data-copy="harisanthofficial@gmail.com">Copy</button>
-        </div>
-      </div>
+      <p class="hint" style="margin-top: 12px;">
+        Includes responsive Desktop + Mobile glass UI, vCard contact file, optimized JPEG portrait &amp; backdrop, and subfolder <code>.htaccess</code>.
+      </p>
     </div>
   </div>
 
-  <div id="videoModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
-    <div class="modal-glass">
-      <div class="modal-head">
-        <h2 id="videoModalTitle" class="modal-title">Video Showcase</h2>
-        <button class="icon-btn" type="button" data-close-modal aria-label="Close video">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <div class="video-frame-wrap">
-        <iframe id="ytFrame" title="Portfolio video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <div style="display: flex; justify-content: flex-end;">
-        <a id="ytExternalLink" class="mini-pill" href="https://ibafilms.com/harisanthportfolio" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
-      </div>
-    </div>
-  </div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <script src="./assets/js/app.js" defer></script>
+  <script src="./studio/zip.js"></script>
+  <script src="./studio/template.js"></script>
+  <script src="./studio/studio.js"></script>
 </body>
 </html>

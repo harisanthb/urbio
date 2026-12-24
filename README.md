@@ -1,17 +1,20 @@
-# Harisanth Binu — Link in Bio (Subfolder Hosting Bundle)
+# URBIO Studio
 
-All asset paths are relative (`./assets/...`), so this folder can be uploaded to **any** subfolder on your domain (for example `https://ibafilms.com/harisanth/` or `https://ibafilms.com/bio/`).
+A zero-coding Progressive Web App (PWA) for building, previewing, and exporting responsive 3D glassmorphic link-in-bio folders ready to host under `https://ibafilms.com/urbio/<custom_name>/`.
 
-## Files Included
-- `index.html` — Main entry page
-- `.htaccess` — Apache compression, caching, and `Referrer-Policy` for YouTube embeds
-- `assets/css/style.css` — 3D glassmorphism, blur, and scroll animation styles
-- `assets/js/app.js` — Interactive 3D tilt, category filter, craft explorer, hover video previews, modals, and vCard download
-- `assets/img/avatar.jpg` — Profile portrait
-- `assets/img/backdrop.jpg` — Blurred cosmic background artwork
-- `assets/Harisanth_Binu.vcf` — Contact card with phone numbers, email, links, and photo
+## What's Inside
 
-## How to Host in a Domain Folder
-1. Create a folder in your web root (e.g., `public_html/bio/` or `public_html/harisanth/`).
-2. Upload the contents of `harisanth-bio/` (or upload `harisanth-bio.zip` and extract it inside that folder).
-3. Visit `https://yourdomain.com/your-folder/` — it works immediately with zero build steps or backend dependencies.
+- **`/` (Root)** — **URBIO Studio PWA**:
+  - Guided 7-step no-code editor (Identity & custom slug, Backdrop blur/opacity & theme, Interactive Links, Headline Stats & Craft Explorer, Brand Content YouTube hover videos, Milestones & vCard Contact, Review & Export).
+  - Real-time Desktop & Mobile live preview switcher.
+  - Client-side portrait & backdrop JPEG optimization via `<canvas>`.
+  - Offline-ready PWA (`manifest.webmanifest` + `sw.js`) with relative (`./`) paths so it works in any subfolder (`/urbio/`).
+  - Instant **`<custom_name>.zip`** folder export, standalone `index.html` export, and `.urbio.json` draft backup/restore.
+- **`./harisanth/`** — Live example profile (`ibafilms.com/urbio/harisanth/`).
+
+## Hosting on `ibafilms.com/urbio/`
+
+1. Upload the contents of this repository to your domain folder `public_html/urbio/` (so `https://ibafilms.com/urbio/` opens **URBIO Studio**, and `https://ibafilms.com/urbio/harisanth/` opens the example page).
+2. Anyone can open `https://ibafilms.com/urbio/`, fill in their details, review the Desktop and Mobile preview, and click **Download Folder ZIP** (`<custom_name>.zip`).
+3. Extract `<custom_name>.zip` and upload its contents into `public_html/urbio/<custom_name>/` (or push the `<custom_name>/` folder to this repo).
+4. The new page will immediately be live at `https://ibafilms.com/urbio/<custom_name>/`.
